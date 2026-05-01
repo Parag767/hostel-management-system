@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Hostel Management Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<div id="auth-layer">
+    <div class="login-box">
+        <h2 style="margin:0 0 10px 0; color:var(--sidebar)">Hostel Management</h2>
+        <p style="color:var(--text-muted); font-size: 0.85rem;">System Authentication Required</p>
+        <div style="text-align:left; margin-top:20px">
+            <label>ADMIN USERNAME</label><input type="text" id="user">
+            <label>ACCESS PASSWORD</label><input type="password" id="pass">
+            <button class="btn-primary" onclick="login()">Enter Dashboard</button>
+        </div>
+    </div>
+</div>
+
+<aside>
+    <div class="logo">🏢 HostelPro</div>
+    <nav>
+        <button onclick="getData('/students')"><i class="fas fa-user-graduate"></i> Students</button>
+        <button onclick="getData('/rooms')"><i class="fas fa-door-open"></i> Rooms</button>
+        <button onclick="getData('/hostels')"><i class="fas fa-building"></i> Hostels</button>
+        <button onclick="getData('/wardens')"><i class="fas fa-user-shield"></i> Wardens</button>
+        <button onclick="getData('/allocations')"><i class="fas fa-key"></i> Allocations</button>
+        <button onclick="getData('/payments')"><i class="fas fa-credit-card"></i> Payments</button>
+    </nav>
+    <button onclick="logout()" style="margin-top:auto; color:var(--danger)"><i class="fas fa-power-off"></i> Logout</button>
+</aside>
+
+<main>
+    <div class="header-row">
+        <h1>Administrative Console</h1>
+        <div style="font-size:0.8rem; font-weight:600; color:var(--accent)">SYSTEM: OPERATIONAL</div>
+    </div>
+
+    <div class="form-grid">
+        <!-- Forms -->
+        <div class="card">
+            <h3>Student Profile</h3>
+            <label>ID</label><input id="sid">
+            <label>FULL NAME</label><input id="sname">
+            <label>GENDER</label><select id="sgender"><option>Male</option><option>Female</option></select>
+            <label>COURSE</label><input id="scourse">
+            <label>YEAR</label><input id="syear">
+            <label>PHONE</label><input id="sphone">
+            <label>EMAIL</label><input id="semail">
+            <button class="btn-primary" onclick="addStudent()">Save Student</button>
+        </div>
+
+        <div class="card">
+            <h3>Hostel Configuration</h3>
+            <label>ID</label><input id="hid">
+            <label>NAME</label><input id="hname">
+            <label>LOCATION</label><input id="hloc">
+            <label>ROOMS</label><input id="htotal">
+            <label>TYPE</label><input id="htype">
+            <button class="btn-primary" onclick="addHostel()">Create Hostel</button>
+        </div>
+
+        <div class="card">
+            <h3>Warden Details</h3>
+            <label>ID</label><input id="wid">
+            <label>NAME</label><input id="wname">
+            <label>PHONE</label><input id="wphone">
+            <button class="btn-primary" onclick="ADD_WARDEN()">Add Warden</button>
+        </div>
+
+        <div class="card">
+            <h3>Room Assignment</h3>
+            <label>ID</label><input id="rid">
+            <label>NUMBER</label><input id="rnum">
+            <label>CAPACITY</label><input id="rcap">
+            <label>FLOOR</label><input id="rfloor">
+            <label>STATUS</label><select id="rstat"><option>Available</option><option>Full</option></select>
+            <label>HOSTEL REF</label><input id="rhid">
+            <button class="btn-primary" onclick="addRoom()">Save Room</button>
+        </div>
+
+        <div class="card">
+            <h3>New Allocation</h3>
+            <label>ID</label><input id="aid">
+            <label>STUDENT REF</label><input id="asid">
+            <label>ROOM REF</label><input id="arid">
+            <label>DATE</label><input id="adate" type="date">
+            <label>DURATION</label><input id="adur">
+            <label>STATUS</label><input id="astat">
+            <label>WARDEN REF</label><input id="awid">
+            <button class="btn-primary" onclick="addAllocation()">Allocate</button>
+        </div>
+
+        <div class="card">
+            <h3>Payment Ledger</h3>
+            <label>ID</label><input id="pid">
+            <label>STUDENT REF</label><input id="psid">
+            <label>AMOUNT</label><input id="pamt">
+            <label>DATE</label><input id="pdate" type="date">
+            <label>MODE</label><input id="pmode">
+            <label>STATUS</label><select id="pstat"><option>Paid</option><option>Pending</option></select>
+            <button class="btn-primary" onclick="addPayment()">Record Payment</button>
+        </div>
+    </div>
+
+    <!-- Data View -->
+    <div class="table-card">
+        <div style="padding: 20px; font-weight:700; background: #f8fafc; border-bottom: 1px solid var(--border);">Active Data View</div>
+        <div id="output">
+            <p style="padding: 40px; text-align:center; color:var(--text-muted)">Please select a category from the sidebar to view data.</p>
+        </div>
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
